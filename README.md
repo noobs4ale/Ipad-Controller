@@ -22,9 +22,11 @@ You also need:
 
 ## 2. Quick start
 
+The whole program is the single file `ipad_mouse_generic.py`. There is nothing else to install: no `pip install`, no extra packages.
+
 1. Install Python 3 from python.org if you don't have it. Check with `python --version` (on a Mac you may need `python3 --version`).
-2. Open a terminal (Command Prompt on Windows) and run `pip install pynput` (on a Mac, `pip3 install pynput`). **On Windows also run `pip install pycaw`**, which the audio mixer needs.
-3. Put `ipad_mouse_generic.py` anywhere, for example on your Desktop. Open a terminal in that folder.
+2. Download `ipad_mouse_generic.py`: open it on GitHub and click the **Download raw file** button (the down arrow above the code).
+3. Put it anywhere, for example on your Desktop. Open a terminal (Command Prompt on Windows) in that folder.
 4. Run `python ipad_mouse_generic.py` (Mac: `python3 ...`). It prints a line like `http://192.168.1.20:8765/?t=abc123`.
 5. On the iPad, open Safari and type that exact address, including the `?t=...` part.
 6. The line at the top of the iPad screen turns green and says **connected**. Drag one finger on the dark pad to move the cursor.
@@ -37,7 +39,7 @@ Things your computer may ask for:
 
 Audio mixer requirements:
 
-- **Windows:** `pip install pycaw`. Each playback device gets its own slider.
+- **Windows:** nothing extra. Each playback device gets its own slider.
 - **Linux:** the `pactl` command (PulseAudio 16 or newer, or PipeWire). Each output gets its own slider.
 - **macOS:** only the main output can be controlled, because macOS has no per-device volume control that works without extra tools.
 
@@ -110,7 +112,7 @@ Preferences
 
 After my answers:
 - Give me the complete updated script, changing only what my answers require, with the SETTINGS and BUTTONS sections filled in. Keep the web page's JavaScript old-style (var, function, XMLHttpRequest; no arrow functions, fetch, let or const) so it still runs on old Safari.
-- Give me step-by-step setup instructions for my operating system: installing Python, running pip install pynput, any permissions (such as macOS Accessibility or a Windows firewall prompt), how to run it, and how to open the address on the iPad.
+- Give me step-by-step setup instructions for my operating system: installing Python (the script needs nothing else installed; keep it that way and don't add pip packages), any permissions (such as macOS Accessibility or a Windows firewall prompt), how to run it, and how to open the address on the iPad.
 - Tell me how to test it, and the three most likely things to go wrong for my setup.
 - Don't put my name, usernames or file paths into anything I might share.
 ```
@@ -182,7 +184,7 @@ Ideas to ask for: a bigger on-screen keyboard, an F-key row, a media-volume butt
 | green **connected** but nothing moves | macOS Accessibility permission is missing, or on Linux you're on Wayland. Look in the computer's terminal for a `bad event:` message. |
 | red **error 403** | You opened an old address. Use the exact one the script printed after the latest start. |
 | red **cannot reach PC** | Firewall blocking Python (allow Private networks), or the router isolates Wi-Fi devices from wired ones. |
-| mixer shows a red message | The message says what's missing, usually `pip install pycaw` on Windows or the `pactl` command on Linux. Use Prompt C and include the message. |
+| mixer shows a red message | The message says what's missing, usually the `pactl` command on Linux. Use Prompt C and include the message. |
 | red **script error** | The browser is too old for something in the page. Use Prompt C and include the message. |
 | stuck on **starting...** | The page's script didn't run at all. Use Prompt C and include your iPad version. |
 | "address already in use" in the terminal | Another copy is still running. Close it, or change `PORT`. |
